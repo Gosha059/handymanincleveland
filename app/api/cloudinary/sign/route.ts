@@ -24,10 +24,19 @@ export async function POST(request:any) {
       );
     }
 
-    const signature = cloudinary.utils.api_sign_request(
-      paramsToSign,
-      process.env.CLOUDINARY_API_SECRET
-    );
+    const apiSecret = process.env.CLOUDINARY_API_SECRET;
+
+if (!apiSecret) {
+  return NextResponse.json(
+    { error: 'Cloudinary API secret is missing' },
+    { status: 500 }
+  );
+}
+
+const signature = cloudinary.utils.api_sign_request(
+  paramsToSign,
+  apiSecret
+);
 
     return NextResponse.json({ signature });
 
